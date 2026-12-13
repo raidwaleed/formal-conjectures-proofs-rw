@@ -4,16 +4,13 @@
   "theorem_names": [
     "Green22.green_22.variants.lower_nine",
     "Erdos1127.erdos_1127.variants.erdos_hajnal",
-    "Erdos590.erdos_590.variants.ge_three_false",
-    "Erdos877.erdos_877.variants.cameron_erdos",
     "WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp",
     "Erdos762.erdos_762.variants.steiner",
     "WrittenOnTheWallII.GraphConjecture401a.conjecture401a",
     "Erdos214.erdos_214.variants.egmrss",
     "Erdos214.erdos_214.variants.juhasz_twelve_points",
     "Erdos1100.erdos_1100.variants.erdos_tenenbaum_g",
-    "Erdos860.erdos_860.variants.erdos_selfridge_lower",
-    "Erdos1041.exists_connected_component_contains_two_roots"
+    "Erdos860.erdos_860.variants.erdos_selfridge_lower"
   ],
   "definition_names": [],
   "permitted_axioms": [

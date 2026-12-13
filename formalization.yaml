@@ -3,19 +3,17 @@ version: "v0.4"
 
 project:
   name: >-
-    Twelve solved statements from Formal Conjectures: Erdős Problems 214, 590, 762, 860, 877,
-    1041, 1100, 1127, Green's Problem 22, and Written on the Wall II Conjectures 255 and 401a
+    Nine solved statements from Formal Conjectures: Erdős Problems 214, 762, 860, 1100, 1127,
+    Green's Problem 22, and Written on the Wall II Conjectures 255 and 401a
   description: >-
-    Sorry-free Lean 4 / Mathlib proofs of twelve `research solved` statements of
+    Sorry-free Lean 4 / Mathlib proofs of nine `research solved` statements of
     google-deepmind/formal-conjectures, stated in the Challenge exactly as in that repository.
     Euclidean Ramsey theory (Erdős Problem 214): every unit-distance-avoiding colouring of the
     plane has a congruent copy of every 3-point set in its complement, while some 12-point
     configuration and some 1600-point configuration have no such copy; hence 3 ≤ k ≤ 10^12
     (Erdős–Graham–Montgomery–Rothschild–Spencer–Straus) and k ≤ 11 (Juhász). Erdős Problem 1127
     (Erdős–Hajnal): if ℵ₁ < 𝔠, then ℝ is not a countable union of sets with pairwise distinct
-    distances. Ordinal partition relations (Erdős Problem 590, Specker): ω^n ↛ (ω^n, 3)² for every
-    finite n ≥ 3. Maximal sum-free sets (Erdős Problem 877, Cameron–Erdős): the number of maximal
-    sum-free subsets of {1, …, n} exceeds 2^(n/4) for all large n. Graph theory: a graph with
+    distances. Graph theory: a graph with
     clique number 4, cochromatic number 4 and chromatic number 7 exists (Erdős Problem 762,
     Steiner); the constant t/(t−1) in the corrected form of Graffiti.pc conjecture 255 relating
     total domination number, centres and edge neighbourhoods is best possible for every t ≥ 2;
@@ -24,10 +22,7 @@ project:
     consecutive divisor pairs of a squarefree integer with k prime factors (Erdős Problem 1100,
     Erdős–Tenenbaum); h(n) ≥ (3 − ε)n for infinitely many n in the Erdős–Pomerance prime-multiples
     problem (Erdős Problem 860, Erdős–Selfridge); and the elementary lower bound 9 for every N with
-    the monochromatic {x + y, xy} property (Green's Problem 22). Complex analysis (Erdős Problem
-    1041, Erdős–Herzog–Piranian component lemma): if f is a monic polynomial of degree n ≥ 2 with
-    all roots in the open unit disc, some connected subset of {z : |f(z)| < 1} contains at least
-    two roots of f counted with multiplicity.
+    the monochromatic {x + y, xy} property (Green's Problem 22).
   authors:
     - "Raidh Shaaz Waleed"
   license: "Apache-2.0"
@@ -35,11 +30,11 @@ project:
     - "Raidh Shaaz Waleed"
 
 classification:
-  arxiv: ["math.CO", "math.NT", "math.MG", "math.LO", "math.CV"]
-  msc2020: ["05D10", "05C15", "05C69", "11B75", "11N25", "03E02", "52C10", "30C15"]
+  arxiv: ["math.CO", "math.NT", "math.MG", "math.LO"]
+  msc2020: ["05D10", "05C15", "05C69", "11B75", "11N25", "03E50", "52C10"]
 
 sources:
-  - title: "Erdős Problems #214, #590, #762, #860, #877, #1041, #1100, #1127"
+  - title: "Erdős Problems #214, #762, #860, #1100, #1127"
     authors:
       - "Thomas Bloom"
     type: "web discussion"
@@ -81,23 +76,6 @@ sources:
     note: >-
       The Formal Conjectures file attributes `erdos_1127.variants.erdos_hajnal` to Erdős and
       Hajnal without a bibliographic reference; no primary reference was located for this entry.
-  - title: "Teilmengen von Mengen mit Relationen"
-    authors:
-      - "Ernst Specker"
-    type: "paper"
-    location: "Comment. Math. Helv. (1957), 302-314"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Source of ω^n ↛ (ω^n, 3)² for 3 ≤ n < ω (`erdos_590.variants.ge_three_false`)."
-  - title: "On the number of sets of integers with various properties"
-    authors:
-      - "P. J. Cameron"
-      - "P. Erdős"
-    type: "paper"
-    location: "Number Theory (1990), 61-79"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: "Source of f_m(n) > 2^(n/4) (`erdos_877.variants.cameron_erdos`)."
   - title: "Written on the Wall II (Conjectures of Graffiti.pc)"
     authors:
       - "Ermelinda DeLaViña"
@@ -164,19 +142,6 @@ sources:
       Equation (19), p. 159, records the Erdős–Selfridge bound limsup h(n)/n ≥ 3
       (`erdos_860.variants.erdos_selfridge_lower`). The Lean proof uses a prime-dense block,
       a Chinese-remainder construction and pigeonhole.
-  - title: "Metric properties of polynomials"
-    authors:
-      - "P. Erdős"
-      - "F. Herzog"
-      - "G. Piranian"
-    type: "paper"
-    location: "J. Analyse Math. (1958), 125-148, p. 139"
-    relationship: "formalizes"
-    author_endorsement: "not-contacted"
-    note: >-
-      Component lemma (`exists_connected_component_contains_two_roots`). The Lean proof finds a
-      critical point w with |f(w)| < 1 via a Vandermonde/AM-GM estimate and shows that its
-      component contains two roots by an inverse-function and removable-singularity argument.
   - title: "Ben Green's Open Problems, Problem 22"
     authors:
       - "Ben Green"
@@ -192,22 +157,11 @@ related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/tree/3ec29122e751ba3cff96fdc3a82ac45673ea6336"
     relationship: "builds-on"
     note: >-
-      Formal Conjectures (Apache-2.0). The twelve Challenge statements and the definitions they
+      Formal Conjectures (Apache-2.0). The nine Challenge statements and the definitions they
       use are copied verbatim from this commit (problem files and FormalConjecturesForMathlib);
       the proofs here prove those statements. They were first submitted inline in
-      formal-conjectures pull requests #10135, #10137, #10138, #10141, #10143-#10150, and moved
+      formal-conjectures pull requests #10135, #10141 and #10143-#10149, and moved
       to this repository at the maintainers' request.
-  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"
-    relationship: "independent"
-    note: >-
-      Registered entry by Skyler Niedzielski (ChironTheCentaur/formal-conjectures-proofs) that
-      also proves `Erdos590.erdos_590.variants.ge_three_false` and
-      `Erdos877.erdos_877.variants.cameron_erdos`. The proofs here share no proof code with it.
-  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"
-    relationship: "independent"
-    note: >-
-      Registered entry by Skyler Niedzielski that also proves
-      `Erdos1041.exists_connected_component_contains_two_roots`. No shared proof code.
   - id: "https://github.com/ChironTheCentaur/formal-conjectures-proofs"
     relationship: "independent"
     note: >-
@@ -218,12 +172,12 @@ related_formalizations:
     relationship: "other"
     note: >-
       The same proofs were first submitted inline (on Lean 4.33.1) in formal-conjectures pull
-      requests #10135, #10137, #10138, #10141, #10143-#10150; this repository ports them to
+      requests #10135, #10141 and #10143-#10149; this repository ports them to
       Lean 4.36.0 with the module system.
 
 status:
   scope: >-
-    All twelve Challenge theorems are proved without sorry, using only propext,
+    All nine Challenge theorems are proved without sorry, using only propext,
     Classical.choice and Quot.sound. The Challenge reproduces the Formal Conjectures statements
     verbatim; only unused definitions and Formal Conjectures' category/AMS attributes are
     omitted. The Erdős Problem 214 proof shows internally that some 1600-point set has no red
@@ -285,16 +239,6 @@ alignment:
       module: "FormalConjecturesProofs.ErdosProblems.Erdos1127"
       status: "proved"
       note: "Verbatim FormalConjectures/ErdosProblems/1127.lean."
-    - source: "Erdős Problem 590, Specker 1957"
-      lean: "Erdos590.erdos_590.variants.ge_three_false"
-      module: "FormalConjecturesProofs.ErdosProblems.Erdos590GeThreeFalse"
-      status: "proved"
-      note: "Verbatim FormalConjectures/ErdosProblems/590.lean."
-    - source: "Erdős Problem 877, Cameron–Erdős 1990"
-      lean: "Erdos877.erdos_877.variants.cameron_erdos"
-      module: "FormalConjecturesProofs.ErdosProblems.Erdos877CameronErdos"
-      status: "proved"
-      note: "Verbatim FormalConjectures/ErdosProblems/877.lean."
     - source: "Written on the Wall II, Conjecture 255 (sharpness of t/(t−1))"
       lean: "WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp"
       module: "FormalConjecturesProofs.WrittenOnTheWallII.GraphConjecture255Sharp"
@@ -330,11 +274,6 @@ alignment:
       module: "FormalConjecturesProofs.ErdosProblems.Erdos860SelfridgeLower"
       status: "proved"
       note: "Verbatim FormalConjectures/ErdosProblems/860.lean."
-    - source: "Erdős Problem 1041, Erdős–Herzog–Piranian 1958 component lemma"
-      lean: "Erdos1041.exists_connected_component_contains_two_roots"
-      module: "FormalConjecturesProofs.ErdosProblems.Erdos1041TwoRoots"
-      status: "proved"
-      note: "Verbatim FormalConjectures/ErdosProblems/1041.lean, including its section variables."
 
 acknowledgements: >-
   Lean 4, Mathlib, and the Formal Conjectures project (Apache-2.0), whose statements and

@@ -19,17 +19,15 @@ module
 public import Mathlib
 
 /-!
-# Challenge: twelve solved statements from Formal Conjectures
+# Challenge: nine solved statements from Formal Conjectures
 
-This module states, with `sorry`, twelve `category research solved` theorems of
+This module states, with `sorry`, nine `category research solved` theorems of
 [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures)
 exactly as they appear there at commit `3ec29122e751ba3cff96fdc3a82ac45673ea6336`, under the same
 fully qualified names:
 
 * Green's Open Problem 22: `Green22.green_22.variants.lower_nine`;
 * Erdős Problem 1127: `Erdos1127.erdos_1127.variants.erdos_hajnal`;
-* Erdős Problem 590: `Erdos590.erdos_590.variants.ge_three_false`;
-* Erdős Problem 877: `Erdos877.erdos_877.variants.cameron_erdos`;
 * Written on the Wall II, Conjecture 255:
   `WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp`;
 * Erdős Problem 762: `Erdos762.erdos_762.variants.steiner`;
@@ -37,42 +35,22 @@ fully qualified names:
 * Erdős Problem 214: `Erdos214.erdos_214.variants.egmrss` and
   `Erdos214.erdos_214.variants.juhasz_twelve_points`;
 * Erdős Problem 1100: `Erdos1100.erdos_1100.variants.erdos_tenenbaum_g`;
-* Erdős Problem 860: `Erdos860.erdos_860.variants.erdos_selfridge_lower`;
-* Erdős Problem 1041: `Erdos1041.exists_connected_component_contains_two_roots`.
+* Erdős Problem 860: `Erdos860.erdos_860.variants.erdos_selfridge_lower`.
 
 Formal Conjectures states these theorems against its support library
 `FormalConjecturesForMathlib`. That library is not an approved Challenge dependency, so the few
-definitions from it that the statements use (`IsSumFree`, `PairwiseDistinctDistances`,
-`OrdinalCardinalRamsey`, `SimpleGraph.cochromaticNumber`, `SimpleGraph.totalDominationNumber`,
+definitions from it that the statements use (`PairwiseDistinctDistances`,
+`SimpleGraph.cochromaticNumber`, `SimpleGraph.totalDominationNumber`,
 `SimpleGraph.kDominationNumber`, the notation `ℝ²`) are copied below verbatim, with their
 original docstrings and variable declarations. The problem-specific definitions are copied
 verbatim from the problem files. The only changes are the omission of definitions and theorems
-that the twelve statements do not use, and of Formal Conjectures' `@[category ...]` and
+that the nine statements do not use, and of Formal Conjectures' `@[category ...]` and
 `@[AMS ...]` attributes. Docstrings of the theorems are those of Formal Conjectures.
 -/
 
 @[expose] public section
 
 /-! ## Definitions copied from `FormalConjecturesForMathlib` -/
-
-section SumFree
-
-open Function Set
-open scoped Pointwise
-
-variable {α : Type*} [AddCommMonoid α]
-
-/--
-A set $S$ is said to be product-free if the product set $S \cdot S$ is disjoint from $S$,
-i.e. if the equation $x \cdot y = z$ has no solution with $x, y, z \in S$.
--/
-@[to_additive IsSumFree /--
-A set $A$ is said to be sum-free if the sumset $A + A$ is disjoint from $A$, i.e.
-if the equation $a + b = c$ has no solution with $a, b, c \in A$.
--/]
-def IsProductFree {M : Type*} [Mul M] (S : Set M) : Prop := Disjoint (S * S) S
-
-end SumFree
 
 section Metric
 
@@ -88,30 +66,6 @@ def PairwiseDistinctDistances (A : Set X) : Prop :=
     x ≠ y → z ≠ w → dist x y = dist z w → (x = z ∧ y = w) ∨ (x = w ∧ y = z)
 
 end Metric
-
-section OrdinalRamsey
-
-open Cardinal Ordinal
-
-universe u
-
-/--
-This proposition asserts the ordinal Ramsey property `α → (β, c)²`.
-
-It states that for any 2-coloring of the complete graph on the ordinal `α`,
-one of the following must hold:
-* There is a red clique which is order-isomorphic to `β`.
-* There is a blue clique of cardinality `c`.
--/
-def OrdinalCardinalRamsey (α β : Ordinal.{u}) (c : Cardinal.{u}) : Prop :=
-  -- For any 2-coloring of `α`,
-  ∀ red blue : SimpleGraph α.ToType, IsCompl red blue →
-    -- either there is a red `K_β`
-    (∃ s, red.IsClique s ∧ typeLT s = β) ∨
-   -- or there is a blue `K_c`.
-    ∃ s, blue.IsClique s ∧ #s = c
-
-end OrdinalRamsey
 
 section Cochromatic
 
@@ -233,53 +187,6 @@ theorem erdos_1127.variants.erdos_hajnal (hCH : ℵ_ 1 < 𝔠) :
 end Erdos1127
 
 end Erdos1127
-
-/-! ## Erdős Problem 590 -/
-
-section Erdos590
-
-open Cardinal Ordinal
-
-namespace Erdos590
-
-/--
-Specker [Sp57] proved that when $α=ω^n$ for $3≤ n < \omega$ then it is not the case that any
-red/blue colouring of the edges of $K_α$ there is either a red $K_α$ or a blue $K_3$.
--/
-theorem erdos_590.variants.ge_three_false {n : ℕ} (h : 3 ≤ n) :
-    ¬ OrdinalCardinalRamsey (ω ^ n) (ω ^ n) 3 := by
-  sorry
-
-end Erdos590
-
-end Erdos590
-
-/-! ## Erdős Problem 877 -/
-
-section Erdos877
-
-open Filter Asymptotics Real
-
-namespace Erdos877
-
-/-- `A` is a maximal sum-free subset of `{1, …, n}`. -/
-def IsMaximalSumFree (n : ℕ) (A : Finset ℕ) : Prop :=
-  A ⊆ Finset.Icc 1 n ∧ IsSumFree (A : Set ℕ) ∧
-    ∀ B ⊆ Finset.Icc 1 n, IsSumFree (B : Set ℕ) → A ⊆ B → A = B
-
-open scoped Classical in
-/-- `fm n` counts the number of maximal sum-free subsets $A\subseteq\{1,\ldots,n\}$. -/
-noncomputable def fm (n : ℕ) : ℕ :=
-  ((Finset.Icc 1 n).powerset.filter fun A : Finset ℕ ↦ IsMaximalSumFree n A).card
-
-/-- Cameron and Erdős [CaEr90] proved that $f_m(n)>2^{n/4}$. -/
-theorem erdos_877.variants.cameron_erdos :
-    ∀ᶠ n : ℕ in atTop, (2 : ℝ) ^ ((n : ℝ) / 4) < fm n := by
-  sorry
-
-end Erdos877
-
-end Erdos877
 
 /-! ## Written on the Wall II, Conjecture 255 -/
 
@@ -474,40 +381,3 @@ theorem erdos_860.variants.erdos_selfridge_lower :
 end Erdos860
 
 end Erdos860
-
-/-! ## Erdős Problem 1041 -/
-
-section Erdos1041
-
-open Polynomial MeasureTheory ENNReal
-
-namespace Erdos1041
-
-section ComponentLemma
-
-variable (n : ℕ) (f : ℂ[X]) (hn : n ≥ 2) (hnum : f.natDegree = n)
-variable (h_monic : f.Monic)
-variable (h : f.rootSet ℂ ⊆ Metric.ball 0 1)
-include hn hnum h h_monic
-
-open scoped Classical in
-/--
-**Erdős–Herzog–Piranian Component Lemma** (Metric Properties of Polynomials, 1958):
-If $f$ is a monic degree $n$ polynomial with all roots in the unit disk,
-then some connected component
-of $\{z \mid |f(z)| < 1\}$ contains at least two roots with multiplicity.
-
-See p. 139, above Problem 5:
-[EHP58] Erdős, P. and Herzog, F. and Piranian, G., _Metric properties of polynomials_.
-  J. Analyse Math. (1958), 125-148.
--/
-theorem exists_connected_component_contains_two_roots :
-    ∃ C, C ⊆ {z | ‖f.eval z‖ < 1} ∧ IsConnected C ∧
-      2 ≤ (f.roots.filter (· ∈ C)).card := by
-  sorry
-
-end ComponentLemma
-
-end Erdos1041
-
-end Erdos1041
