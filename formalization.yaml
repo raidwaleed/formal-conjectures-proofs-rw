@@ -39,20 +39,6 @@ classification:
   msc2020: ["05D10", "05C15", "05C69", "11B75", "11N25", "03E02", "52C10", "30C15"]
 
 sources:
-  - title: "Formal Conjectures (problem statements and FormalConjecturesForMathlib definitions)"
-    authors:
-      - "The Formal Conjectures Authors"
-    id: "https://github.com/google-deepmind/formal-conjectures/tree/3ec29122e751ba3cff96fdc3a82ac45673ea6336"
-    type: "other"
-    location: "https://github.com/google-deepmind/formal-conjectures"
-    relationship: "formalizes"
-    license: "Apache-2.0"
-    author_endorsement: "n/a"
-    note: >-
-      The twelve Challenge statements and the definitions they use are copied verbatim from this
-      commit. The Lean proofs here prove those statements. They were first submitted inline in
-      formal-conjectures pull requests #10135, #10137, #10138, #10141, #10143-#10150, and moved
-      to this repository at the maintainers' request.
   - title: "Erdős Problems #214, #590, #762, #860, #877, #1041, #1100, #1127"
     authors:
       - "Thomas Bloom"
@@ -203,26 +189,31 @@ sources:
       elementary observation x, y ≥ 3 ⇒ xy ≥ 9 recorded in the Formal Conjectures docstring.
 
 related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/3ec29122e751ba3cff96fdc3a82ac45673ea6336"
+    relationship: "builds-on"
+    note: >-
+      Formal Conjectures (Apache-2.0). The twelve Challenge statements and the definitions they
+      use are copied verbatim from this commit (problem files and FormalConjecturesForMathlib);
+      the proofs here prove those statements. They were first submitted inline in
+      formal-conjectures pull requests #10135, #10137, #10138, #10141, #10143-#10150, and moved
+      to this repository at the maintainers' request.
   - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-12-000038"
     relationship: "independent"
     note: >-
       Registered entry by Skyler Niedzielski (ChironTheCentaur/formal-conjectures-proofs) that
       also proves `Erdos590.erdos_590.variants.ge_three_false` and
-      `Erdos877.erdos_877.variants.cameron_erdos`. The proofs here were written separately
-      and share no proof code with it.
+      `Erdos877.erdos_877.variants.cameron_erdos`. The proofs here share no proof code with it.
   - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-13-000001"
     relationship: "independent"
     note: >-
       Registered entry by Skyler Niedzielski that also proves
-      `Erdos1041.exists_connected_component_contains_two_roots`. Written separately; no shared
-      proof code.
+      `Erdos1041.exists_connected_component_contains_two_roots`. No shared proof code.
   - id: "https://github.com/ChironTheCentaur/formal-conjectures-proofs"
     relationship: "independent"
     note: >-
       Also contains proofs of `erdos_214.variants.egmrss`,
       `erdos_214.variants.juhasz_twelve_points` and `erdos_860.variants.erdos_selfridge_lower`
-      (FormalConjecturesProofs/Erdos214FC.lean, Erdos860PrimeMultiplesFC.lean). Written
-      separately; no shared proof code.
+      (FormalConjecturesProofs/Erdos214FC.lean, Erdos860PrimeMultiplesFC.lean). No shared proof code.
   - id: "https://github.com/google-deepmind/formal-conjectures/pulls?q=is%3Apr+author%3Araidwaleed"
     relationship: "other"
     note: >-
@@ -275,7 +266,8 @@ review:
     - "Raidh Shaaz Waleed"
   notes: >-
     Statements were checked textually against the Formal Conjectures sources. The proofs were
-    built with `lake build`, audited with `#print axioms`, and checked with `lake comparator`.
+    built with `lake build` and audited with `#print axioms`; `lake comparator` was run locally on
+    macOS without its sandbox (`--inadvisably-no-sandbox`), which is not equivalent to Palomar's preflight.
     Formal Conjectures maintainers (bocowgill, codrut3) reviewed the inline pull requests and
     asked for the proofs to move to an external repository; their review is not a review of
     this repository.
