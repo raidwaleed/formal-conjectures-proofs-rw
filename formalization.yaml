@@ -3,10 +3,10 @@ version: "v0.4"
 
 project:
   name: >-
-    Nine solved statements from Formal Conjectures: Erdős Problems 214, 762, 860, 1100, 1127,
-    Green's Problem 22, and Written on the Wall II Conjectures 255 and 401a
+    Eight solved statements from Formal Conjectures: Erdős Problems 214, 762, 860, 1100, 1127,
+    and Written on the Wall II Conjectures 255 and 401a
   description: >-
-    Sorry-free Lean 4 / Mathlib proofs of nine `research solved` statements of
+    Sorry-free Lean 4 / Mathlib proofs of eight `research solved` statements of
     google-deepmind/formal-conjectures, stated in the Challenge exactly as in that repository.
     Euclidean Ramsey theory (Erdős Problem 214): every unit-distance-avoiding colouring of the
     plane has a congruent copy of every 3-point set in its complement, while some 12-point
@@ -20,9 +20,8 @@ project:
     Graffiti.pc conjecture 401a on the 2-domination number is false (19-vertex counterexample of
     Zixuan He). Number theory: g(k) ≤ 3·(3/2^(2/3))^k for the maximal number of coprime
     consecutive divisor pairs of a squarefree integer with k prime factors (Erdős Problem 1100,
-    Erdős–Tenenbaum); h(n) ≥ (3 − ε)n for infinitely many n in the Erdős–Pomerance prime-multiples
-    problem (Erdős Problem 860, Erdős–Selfridge); and the elementary lower bound 9 for every N with
-    the monochromatic {x + y, xy} property (Green's Problem 22).
+    Erdős–Tenenbaum); and h(n) ≥ (3 − ε)n for infinitely many n in the Erdős–Pomerance
+    prime-multiples problem (Erdős Problem 860, Erdős–Selfridge).
   authors:
     - "Raidh Shaaz Waleed"
   license: "Apache-2.0"
@@ -31,7 +30,7 @@ project:
 
 classification:
   arxiv: ["math.CO", "math.NT", "math.MG", "math.LO"]
-  msc2020: ["05D10", "05C15", "05C69", "11B75", "11N25", "03E50", "52C10"]
+  msc2020: ["05D10", "05C15", "05C69", "11N25", "03E50", "52C10"]
 
 sources:
   - title: "Erdős Problems #214, #762, #860, #1100, #1127"
@@ -142,25 +141,15 @@ sources:
       Equation (19), p. 159, records the Erdős–Selfridge bound limsup h(n)/n ≥ 3
       (`erdos_860.variants.erdos_selfridge_lower`). The Lean proof uses a prime-dense block,
       a Chinese-remainder construction and pigeonhole.
-  - title: "Ben Green's Open Problems, Problem 22"
-    authors:
-      - "Ben Green"
-    type: "other"
-    location: "https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf#problem.22"
-    relationship: "background"
-    author_endorsement: "not-contacted"
-    note: >-
-      Problem 22 defines N₀(r). The bound 9 ≤ N (`green_22.variants.lower_nine`) is the
-      elementary observation x, y ≥ 3 ⇒ xy ≥ 9 recorded in the Formal Conjectures docstring.
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures/tree/3ec29122e751ba3cff96fdc3a82ac45673ea6336"
     relationship: "builds-on"
     note: >-
-      Formal Conjectures (Apache-2.0). The nine Challenge statements and the definitions they
+      Formal Conjectures (Apache-2.0). The eight Challenge statements and the definitions they
       use are copied verbatim from this commit (problem files and FormalConjecturesForMathlib);
       the proofs here prove those statements. They were first submitted inline in
-      formal-conjectures pull requests #10135, #10141 and #10143-#10149, and moved
+      formal-conjectures pull requests #10141 and #10143-#10149, and moved
       to this repository at the maintainers' request.
   - id: "https://github.com/ChironTheCentaur/formal-conjectures-proofs"
     relationship: "independent"
@@ -172,17 +161,16 @@ related_formalizations:
     relationship: "other"
     note: >-
       The same proofs were first submitted inline (on Lean 4.33.1) in formal-conjectures pull
-      requests #10135, #10141 and #10143-#10149; this repository ports them to
+      requests #10141 and #10143-#10149; this repository ports them to
       Lean 4.36.0 with the module system.
 
 status:
   scope: >-
-    All nine Challenge theorems are proved without sorry, using only propext,
+    All eight Challenge theorems are proved without sorry, using only propext,
     Classical.choice and Quot.sound. The Challenge reproduces the Formal Conjectures statements
     verbatim; only unused definitions and Formal Conjectures' category/AMS attributes are
     omitted. The Erdős Problem 214 proof shows internally that some 1600-point set has no red
-    copy, but the compared statement is the weaker 3 ≤ k ≤ 10^12 of Formal Conjectures. The Green Problem 22 result is
-    elementary and is included because Formal Conjectures marks it `research solved`.
+    copy, but the compared statement is the weaker 3 ≤ k ≤ 10^12 of Formal Conjectures.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -229,11 +217,6 @@ review:
 alignment:
   namespace: "(several; see statements)"
   statements:
-    - source: "Green's Open Problems, Problem 22 (elementary lower bound)"
-      lean: "Green22.green_22.variants.lower_nine"
-      module: "FormalConjecturesProofs.GreensOpenProblems.Green22LowerNine"
-      status: "proved"
-      note: "Verbatim FormalConjectures/GreensOpenProblems/22.lean."
     - source: "Erdős Problem 1127, Erdős–Hajnal"
       lean: "Erdos1127.erdos_1127.variants.erdos_hajnal"
       module: "FormalConjecturesProofs.ErdosProblems.Erdos1127"

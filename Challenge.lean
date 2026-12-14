@@ -19,14 +19,13 @@ module
 public import Mathlib
 
 /-!
-# Challenge: nine solved statements from Formal Conjectures
+# Challenge: eight solved statements from Formal Conjectures
 
-This module states, with `sorry`, nine `category research solved` theorems of
+This module states, with `sorry`, eight `category research solved` theorems of
 [`google-deepmind/formal-conjectures`](https://github.com/google-deepmind/formal-conjectures)
 exactly as they appear there at commit `3ec29122e751ba3cff96fdc3a82ac45673ea6336`, under the same
 fully qualified names:
 
-* Green's Open Problem 22: `Green22.green_22.variants.lower_nine`;
 * Erdős Problem 1127: `Erdos1127.erdos_1127.variants.erdos_hajnal`;
 * Written on the Wall II, Conjecture 255:
   `WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp`;
@@ -44,7 +43,7 @@ definitions from it that the statements use (`PairwiseDistinctDistances`,
 `SimpleGraph.kDominationNumber`, the notation `ℝ²`) are copied below verbatim, with their
 original docstrings and variable declarations. The problem-specific definitions are copied
 verbatim from the problem files. The only changes are the omission of definitions and theorems
-that the nine statements do not use, and of Formal Conjectures' `@[category ...]` and
+that the eight statements do not use, and of Formal Conjectures' `@[category ...]` and
 `@[AMS ...]` attributes. Docstrings of the theorems are those of Formal Conjectures.
 -/
 
@@ -128,40 +127,6 @@ end SimpleGraph
 end Domination
 
 scoped[EuclideanGeometry] notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
-
-/-! ## Green's Open Problem 22 -/
-
-section Green22
-
-open Finset Filter
-
-namespace Green22
-
-/--
-The monochromatic sum-product property: a colouring $c$ of $\{1, \ldots, N\}$ has a pair $(x, y)$
-with $x, y \geq 3$ such that $x + y$ and $xy$ are both in $\{1, \ldots, N\}$ and receive the same
-colour.
--/
-def HasMonochromaticSumProduct (N : ℕ) (r : ℕ) (coloring : Icc 1 N → Fin r) : Prop :=
-  ∃ x y : ℕ, 3 ≤ x ∧ 3 ≤ y ∧
-    ∃ h_sum : x + y ∈ Icc 1 N, ∃ h_prod : x * y ∈ Icc 1 N,
-      coloring ⟨x + y, h_sum⟩ = coloring ⟨x * y, h_prod⟩
-
-/--
-Since $x, y \geq 3$, we must have $xy \geq 9$, so every $N$ such that all $r$-colourings of
-$\{1, \ldots, N\}$ have the monochromatic sum-product property is at least $9$. In particular
-$N_0(r) \geq 9$ once $N_0(r)$ is well-defined, which follows from [Mo17].
-
-The bound is stated for every such $N$ and not as `9 ≤ N₀ r`: since `sInf ∅ = 0` in `ℕ`, the
-latter is equivalent to the existence of such an $N$.
--/
-theorem green_22.variants.lower_nine : ∀ r : ℕ, r ≠ 0 →
-    ∀ N : ℕ, (∀ c : Icc 1 N → Fin r, HasMonochromaticSumProduct N r c) → 9 ≤ N := by
-  sorry
-
-end Green22
-
-end Green22
 
 /-! ## Erdős Problem 1127 -/
 

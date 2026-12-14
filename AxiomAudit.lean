@@ -5,12 +5,11 @@ public import Solution
 /-!
 # Axiom audit
 
-Prints the axioms used by each of the nine compared theorems. Building this module
+Prints the axioms used by each of the eight compared theorems. Building this module
 (`lake build AxiomAudit`) shows the output; every theorem should report exactly
 `[propext, Classical.choice, Quot.sound]` (or a subset).
 -/
 
-#print axioms Green22.green_22.variants.lower_nine
 #print axioms Erdos1127.erdos_1127.variants.erdos_hajnal
 #print axioms WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp
 #print axioms Erdos762.erdos_762.variants.steiner

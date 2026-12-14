@@ -2,7 +2,6 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Green22.green_22.variants.lower_nine",
     "Erdos1127.erdos_1127.variants.erdos_hajnal",
     "WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp",
     "Erdos762.erdos_762.variants.steiner",

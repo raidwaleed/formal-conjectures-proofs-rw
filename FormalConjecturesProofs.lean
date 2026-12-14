@@ -1,6 +1,5 @@
 module
 
-public import FormalConjecturesProofs.GreensOpenProblems.Green22LowerNine
 public import FormalConjecturesProofs.ErdosProblems.Erdos1127
 public import FormalConjecturesProofs.WrittenOnTheWallII.GraphConjecture255Sharp
 public import FormalConjecturesProofs.ErdosProblems.Erdos762Steiner

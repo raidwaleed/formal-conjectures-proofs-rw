@@ -1,6 +1,5 @@
 module
 
-public import FormalConjecturesProofs.GreensOpenProblems.Green22LowerNine
 public import FormalConjecturesProofs.ErdosProblems.Erdos1127
 public import FormalConjecturesProofs.WrittenOnTheWallII.GraphConjecture255Sharp
 public import FormalConjecturesProofs.ErdosProblems.Erdos762Steiner
@@ -12,11 +11,10 @@ public import FormalConjecturesProofs.ErdosProblems.Erdos860SelfridgeLower
 /-!
 # Solution
 
-Re-exports the proof modules. Each of the nine theorems named in `comparator.json` is proved
+Re-exports the proof modules. Each of the eight theorems named in `comparator.json` is proved
 in the module listed next to it, which also defines (verbatim, under the same names) every
 definition that `Challenge.lean` states it with:
 
-- `Green22.green_22.variants.lower_nine`: `GreensOpenProblems.Green22LowerNine`
 - `Erdos1127.erdos_1127.variants.erdos_hajnal`: `ErdosProblems.Erdos1127`
 - `WrittenOnTheWallII.GraphConjecture255.conjecture255.variants.fixed_total_domination_sharp`:
   `WrittenOnTheWallII.GraphConjecture255Sharp`
